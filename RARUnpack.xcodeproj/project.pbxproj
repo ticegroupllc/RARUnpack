@@ -7,6 +7,7 @@
 	objects = {
 
 /* Begin PBXBuildFile section */
+		8847F3D2F2C147BD8B914D99 /* Sample Archive.rar in Resources */ = {isa = PBXBuildFile; fileRef = 04140DE858D74E178B483904 /* Sample Archive.rar */; };
 		2843C0093FA251D2542B8C82 /* LICENSE in Resources */ = {isa = PBXBuildFile; fileRef = 3A48646A0C73D4C21763273B /* LICENSE */; };
 		35D6CE7B6FB2BEC2324BE9FC /* LibArchive.xcframework in Frameworks */ = {isa = PBXBuildFile; fileRef = 3DFBC3E2F69201A38AC26812 /* LibArchive.xcframework */; };
 		376447508C64B51F5886B346 /* LibArchive-COPYING.txt in Resources */ = {isa = PBXBuildFile; fileRef = E0B094F9462F1D5059C36DDD /* LibArchive-COPYING.txt */; };
@@ -18,6 +19,7 @@
 /* End PBXBuildFile section */
 
 /* Begin PBXFileReference section */
+		04140DE858D74E178B483904 /* Sample Archive.rar */ = {isa = PBXFileReference; lastKnownFileType = file; path = "Sample Archive.rar"; sourceTree = "<group>"; };
 		22B655002881EF4474A1D8F7 /* Assets.xcassets */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = folder.assetcatalog; path = Assets.xcassets; sourceTree = "<group>"; };
 		2E680514C173F54E863F2354 /* ContentView.swift */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = sourcecode.swift; path = ContentView.swift; sourceTree = "<group>"; };
 		314C60A9C0F4C60A19D9969E /* RARUnpack.entitlements */ = {isa = PBXFileReference; includeInIndex = 1; lastKnownFileType = text.plist.entitlements; path = RARUnpack.entitlements; sourceTree = "<group>"; };
@@ -53,6 +55,7 @@
 				A130D962ABE8841919BC2BDA /* Extractor.swift */,
 				22B655002881EF4474A1D8F7 /* Assets.xcassets */,
 				8C1B023B718BC4AFF6D1088F /* PrivacyInfo.xcprivacy */,
+				04140DE858D74E178B483904 /* Sample Archive.rar */,
 				F65CEAC55FBEB6D9555E365A /* Info.plist */,
 				314C60A9C0F4C60A19D9969E /* RARUnpack.entitlements */,
 				900641DCFB884BDBF979214B /* RARUnpack-Bridging-Header.h */,
@@ -159,6 +162,7 @@
 			files = (
 				B59D4B2B6FC451998D6443BA /* Assets.xcassets in Resources */,
 				ED6B97EE8258742895AB5C44 /* PrivacyInfo.xcprivacy in Resources */,
+				8847F3D2F2C147BD8B914D99 /* Sample Archive.rar in Resources */,
 				376447508C64B51F5886B346 /* LibArchive-COPYING.txt in Resources */,
 				2843C0093FA251D2542B8C82 /* LICENSE in Resources */,
 			);
@@ -187,14 +191,14 @@
 				CLANG_ENABLE_MODULES = YES;
 				"CODE_SIGN_ENTITLEMENTS[sdk=macosx*]" = App/RARUnpack.entitlements;
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
-				"CODE_SIGN_INJECT_BASE_ENTITLEMENTS[sdk=macosx*]" = NO;
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
+				"CURRENT_PROJECT_VERSION[sdk=macosx*]" = 3;
 				DEAD_CODE_STRIPPING = YES;
-				ENABLE_APP_SANDBOX = YES;
+				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
 				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
-				ENABLE_USER_SELECTED_FILES = readwrite;
+				"ENABLE_USER_SELECTED_FILES[sdk=macosx*]" = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
 				"HEADER_SEARCH_PATHS[sdk=iphoneos*]" = (
 					"$(inherited)",
@@ -229,13 +233,14 @@
 					"-liconv",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.ticegroupllc.RARUnpack;
+				RAR_UNPACK_PRIVACY_POLICY_URL = "https://ticegroupllc.com/rarunpack/privacy_policy.html";
 				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_OBJC_BRIDGING_HEADER = "App/RARUnpack-Bridging-Header.h";
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2,3";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				"TARGETED_DEVICE_FAMILY[sdk=iphone*]" = "1,2";
 			};
 			name = Release;
@@ -307,11 +312,12 @@
 				"CODE_SIGN_IDENTITY[sdk=macosx*]" = "Apple Development";
 				CODE_SIGN_STYLE = Automatic;
 				COMBINE_HIDPI_IMAGES = YES;
-				CURRENT_PROJECT_VERSION = 1;
+				CURRENT_PROJECT_VERSION = 2;
+				"CURRENT_PROJECT_VERSION[sdk=macosx*]" = 3;
 				DEAD_CODE_STRIPPING = YES;
-				ENABLE_APP_SANDBOX = YES;
+				"ENABLE_APP_SANDBOX[sdk=macosx*]" = YES;
 				"ENABLE_HARDENED_RUNTIME[sdk=macosx*]" = YES;
-				ENABLE_USER_SELECTED_FILES = readwrite;
+				"ENABLE_USER_SELECTED_FILES[sdk=macosx*]" = readwrite;
 				GENERATE_INFOPLIST_FILE = YES;
 				"HEADER_SEARCH_PATHS[sdk=iphoneos*]" = (
 					"$(inherited)",
@@ -346,13 +352,14 @@
 					"-liconv",
 				);
 				PRODUCT_BUNDLE_IDENTIFIER = com.ticegroupllc.RARUnpack;
+				RAR_UNPACK_PRIVACY_POLICY_URL = "https://ticegroupllc.com/rarunpack/privacy_policy.html";
 				SDKROOT = auto;
-				SUPPORTED_PLATFORMS = "appletvos appletvsimulator iphoneos iphonesimulator macosx";
+				SUPPORTED_PLATFORMS = "iphoneos iphonesimulator macosx";
 				SUPPORTS_MACCATALYST = NO;
 				SUPPORTS_MAC_DESIGNED_FOR_IPHONE_IPAD = NO;
 				SWIFT_OBJC_BRIDGING_HEADER = "App/RARUnpack-Bridging-Header.h";
 				SWIFT_VERSION = 6.0;
-				TARGETED_DEVICE_FAMILY = "1,2,3";
+				TARGETED_DEVICE_FAMILY = "1,2";
 				"TARGETED_DEVICE_FAMILY[sdk=iphone*]" = "1,2";
 			};
 			name = Debug;

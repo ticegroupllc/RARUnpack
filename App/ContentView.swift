@@ -14,6 +14,7 @@ struct ContentView: View {
     @State private var choosingArchive = false
     @State private var choosingDestination = false
     @State private var dropTargeted = false
+    @State private var showingPrivacyPolicy = false
 
     private let canvas = Color(red: 0.99, green: 0.96, blue: 0.92)
     private let ink = Color(red: 0.19, green: 0.12, blue: 0.20)
@@ -31,10 +32,20 @@ struct ContentView: View {
                     }
                     action
                     if let result { success(result) }
+                    Button("Try a sample archive", action: selectSample)
+                        .buttonStyle(.plain)
+                        .foregroundStyle(accent)
+                        .disabled(worker != nil)
+                        .frame(maxWidth: .infinity)
                     Label("On-device extraction. Free to use.", systemImage: "lock")
                         .font(.footnote)
                         .foregroundStyle(muted)
                         .frame(maxWidth: .infinity, alignment: .center)
+                    Button("Privacy Policy") { showingPrivacyPolicy = true }
+                        .font(.footnote)
+                        .buttonStyle(.plain)
+                        .foregroundStyle(accent)
+                        .frame(maxWidth: .infinity)
                 }
                 .frame(maxWidth: 430)
                 .padding(.horizontal, 24)
@@ -49,6 +60,7 @@ struct ContentView: View {
         .onOpenURL { url in
             if worker == nil { selectArchive(url) }
         }
+        .sheet(isPresented: $showingPrivacyPolicy) { privacyPolicy }
         .alert("Extraction unavailable", isPresented: Binding(
             get: { errorMessage != nil },
             set: { if !$0 { errorMessage = nil } }
@@ -202,6 +214,44 @@ struct ContentView: View {
 
     private var rarType: UTType {
         UTType(importedAs: "com.rarlab.rar-archive", conformingTo: .archive)
+    }
+
+    private var privacyPolicy: some View {
+        VStack(alignment: .leading, spacing: 16) {
+            HStack {
+                Text("Privacy Policy")
+                    .font(.title2.weight(.semibold))
+                    .accessibilityAddTraits(.isHeader)
+                Spacer()
+                Button("Done") { showingPrivacyPolicy = false }
+                    .keyboardShortcut(.cancelAction)
+            }
+            ScrollView {
+                VStack(alignment: .leading, spacing: 12) {
+                    Text("RAR Unpack processes archives on your device. The app does not collect personal information, use analytics or advertising, or send your files to us.")
+                    Text("You choose the archive and the save location. RAR Unpack uses temporary files during extraction and removes them when extraction finishes, fails, or is cancelled. You can delete the original archive and the extracted files in Finder or Files.")
+                    Text("If you choose a cloud-backed location, your storage provider may download or sync files according to its own settings and privacy policy.")
+                    if let address = Bundle.main.object(forInfoDictionaryKey: "RARUnpackPrivacyPolicyURL") as? String,
+                       let url = URL(string: address), url.scheme == "https", url.host != nil {
+                        Link("View privacy policy online", destination: url)
+                    }
+                }
+                .frame(maxWidth: .infinity, alignment: .leading)
+            }
+            .scrollBounceBehavior(.basedOnSize)
+        }
+        .padding(24)
+        #if os(macOS)
+        .frame(width: 460, height: 300)
+        #endif
+    }
+
+    private func selectSample() {
+        guard let sample = Bundle.main.url(forResource: "Sample Archive", withExtension: "rar") else {
+            errorMessage = "The sample archive is unavailable."
+            return
+        }
+        selectArchive(sample)
     }
 
     private func selectArchive(_ url: URL) {

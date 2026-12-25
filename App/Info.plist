@@ -17,6 +17,10 @@
 			</array>
 		</dict>
 	</array>
+	<key>ITSAppUsesNonExemptEncryption</key>
+	<false/>
+	<key>RARUnpackPrivacyPolicyURL</key>
+	<string>$(RAR_UNPACK_PRIVACY_POLICY_URL)</string>
 	<key>UTImportedTypeDeclarations</key>
 	<array>
 		<dict>
